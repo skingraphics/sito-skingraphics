@@ -100,8 +100,10 @@ body.ondark-logo .wm img{filter:none}
 .corner{position:absolute;left:22px;bottom:22px;z-index:4;color:var(--fog);font-size:11px;letter-spacing:.12em;line-height:1.5;max-width:130px}
 .corner .serif{color:var(--red);text-transform:none;font-size:1.3em;letter-spacing:0}
 /* apertura scura con sfondo dinamico */
-.hero-bg .hmatch{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-bg .hdark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,45%),rgba(13,13,13,0) 0,rgba(13,13,13,0) var(--sr,130px),rgba(13,13,13,.62) calc(var(--sr,130px) + 150px),rgba(13,13,13,.9) calc(var(--sr,130px) + 300px))}
+.hero-bg .hmatch{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.3) brightness(1.12)}
+#hero.spot .hero-bg .glow{display:none}
+.hero-bg .hbeam{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--sx,50%) var(--sy,45%),rgba(255,255,255,.14) 0,rgba(255,255,255,.05) var(--sr,90px),transparent calc(var(--sr,90px) + 70px))}
+.hero-bg .hdark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,45%),rgba(13,13,13,0) 0,rgba(13,13,13,0) var(--sr,90px),rgba(13,13,13,.45) calc(var(--sr,90px) + 90px),rgba(13,13,13,.62) calc(var(--sr,90px) + 220px))}
 #hero.spot .hchar img,#hero.spot .hchar video{-webkit-mask-image:radial-gradient(circle at var(--sx,50%) var(--sy,45%),rgba(0,0,0,.1) 0,rgba(0,0,0,.1) var(--sr,130px),#000 calc(var(--sr,130px) + 200px));mask-image:radial-gradient(circle at var(--sx,50%) var(--sy,45%),rgba(0,0,0,.1) 0,rgba(0,0,0,.1) var(--sr,130px),#000 calc(var(--sr,130px) + 200px))}
 .hero-bg{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
 .hero-bg .glow{position:absolute;left:0;top:0;width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;border-radius:50%;background:radial-gradient(circle,var(--red) 0%,rgba(227,30,36,.35) 32%,rgba(227,30,36,0) 68%);filter:blur(30px);mix-blend-mode:screen;will-change:transform,opacity}
@@ -421,7 +423,7 @@ const src=u=>esc(u&&/^img\//.test(u)&&!u.includes('?')?u+'?v=9':(u||''));
 const R={
  hero:d=>`<section id="hero" class="topoD${d.bg_mode==='chiaro'?'':' dark'}">
   <div class="mq-wrap" id="mqw"><div class="mq-line s1" id="mq1">${(esc(d.marquee_serif)+' · ').repeat(4)}</div><div class="mq-line s2" id="mq2">${(esc(d.marquee_sans)+' · ').repeat(3)}</div></div>
-  <div class="hero-card" id="heroCard">${d.bg_mode==='chiaro'?'<div class="cream-bg cream topoL"></div>':'<div class="hero-bg" id="heroBg">'+((d.match_on!==false)?`<video class="hmatch" id="hMatch" src="${src(d.match_video||'img/partita.mp4')}" autoplay muted loop playsinline></video><div class="hdark" id="hDark"></div>`:'')+'<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="vig"></div><div class="grain"></div></div>'}${(d.bg_mode!=='chiaro'&&d.match_on!==false)?'':d.subject==='personaggio'&&d.character_img?`<div class="hchar" id="hchar">${d.character_video?`<video id="hcImg" src="${src(d.character_video)}" poster="${src(d.character_img)}" autoplay muted loop playsinline crossorigin="anonymous"></video>`:`<img id="hcImg" src="${src(d.character_img)}" alt="" crossorigin="anonymous">`}<canvas id="hcCode"></canvas></div>`:'<canvas id="bang"></canvas>'}
+  <div class="hero-card" id="heroCard">${d.bg_mode==='chiaro'?'<div class="cream-bg cream topoL"></div>':'<div class="hero-bg" id="heroBg">'+((d.match_on!==false)?`<video class="hmatch" id="hMatch" src="${src(d.match_video||'img/partita.mp4')}" autoplay muted loop playsinline></video><div class="hdark" id="hDark"></div><div class="hbeam"></div>`:'')+'<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="vig"></div><div class="grain"></div></div>'}${(d.bg_mode!=='chiaro'&&d.match_on!==false)?'':d.subject==='personaggio'&&d.character_img?`<div class="hchar" id="hchar">${d.character_video?`<video id="hcImg" src="${src(d.character_video)}" poster="${src(d.character_img)}" autoplay muted loop playsinline crossorigin="anonymous"></video>`:`<img id="hcImg" src="${src(d.character_img)}" alt="" crossorigin="anonymous">`}<canvas id="hcCode"></canvas></div>`:'<canvas id="bang"></canvas>'}
    <div class="hero-photo" id="heroPhoto"><img src="${src(d.photo)}" alt=""></div><div class="tint" id="tint"></div><div class="tint2" id="tint2"></div>
    ${d.corner_text?`<div class="corner cap" id="ticket">${md(d.corner_text)}</div>`:''}<div class="ticket cap" id="ticket2" style="${d.corner_text?'display:none':''}"><span class="tab">${esc(d.ticket_tab)}</span>
     <svg viewBox="0 0 140 46" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="4" width="136" height="38" rx="4"/><rect x="10" y="10" width="36" height="26"/><rect x="52" y="10" width="36" height="26"/><rect x="94" y="10" width="36" height="26"/><g fill="var(--red)" stroke="none" font-family="Arial" font-weight="700" font-size="18"><text x="22" y="30">7</text><text x="64" y="30">7</text><text x="106" y="30">7</text></g></svg>
@@ -679,11 +681,11 @@ if($('#heroBg')){
 if($('#hMatch')){
  const hero=$('#hero'),card=$('#heroCard');hero.classList.add('spot');
  const coarse=matchMedia('(hover:none)').matches;
- let tx=innerWidth/2,ty=innerHeight*.45,x=tx,y=ty,r=130,tr=130;
- if(!coarse)addEventListener('pointermove',e=>{const b=card.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;tr=Math.min(220,130+Math.hypot(e.movementX||0,e.movementY||0)*2)});
+ let tx=innerWidth/2,ty=innerHeight*.45,x=tx,y=ty,r=90,tr=90;
+ if(!coarse)addEventListener('pointermove',e=>{const b=card.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;tr=Math.min(140,90+Math.hypot(e.movementX||0,e.movementY||0)*1.2)});
  (function loop(){requestAnimationFrame(loop);if(typeof H!=='undefined'&&!H.active)return;
-  x+=(tx-x)*.12;y+=(ty-y)*.12;tr+=(130-tr)*.04;r+=(tr-r)*.1;
-  card.style.setProperty('--sx',x+'px');card.style.setProperty('--sy',y+'px');card.style.setProperty('--sr',(coarse?160:r)+'px')})();
+  x+=(tx-x)*.12;y+=(ty-y)*.12;tr+=(90-tr)*.04;r+=(tr-r)*.1;
+  card.style.setProperty('--sx',x+'px');card.style.setProperty('--sy',y+'px');card.style.setProperty('--sr',(coarse?130:r)+'px')})();
 }
 
 /* HERO scroll */
