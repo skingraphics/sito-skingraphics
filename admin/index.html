@@ -229,6 +229,27 @@ const item=(r,mv)=>r?`<div class="it${CUR===r.key?' on':''}" data-k="${r.key}"><
 function renderNavDots(){$('#nav').querySelectorAll('.it').forEach(el=>{const r=row(el.dataset.k);const d=el.querySelector('.dot');d.classList.toggle('off',r.enabled===false);d.style.background=DIRTY.has(r.key)?'#f5b041':'';el.classList.toggle('on',CUR===r.key)})}
 function move(k,d){const secs=ROWS.filter(r=>r.key!=='settings'&&r.key!=='footer').sort((a,b)=>a.position-b.position);const i=secs.findIndex(r=>r.key===k),j=i+d;if(j<0||j>=secs.length)return;[secs[i],secs[j]]=[secs[j],secs[i]];secs.forEach((r,n)=>{if(r.position!==n+1){r.position=n+1;DIRTY.add(r.key)}});status();renderNav();pvSoon()}
 
+
+/* ---------- area riservata (/area) ---------- */
+async function areaBox(f){const w=document.createElement('div');w.className='box';f.appendChild(w);
+  w.innerHTML='<h3>Area riservata (pagina /area)</h3><div class="hint" style="font-size:12px;color:var(--mute)">Caricamento…</div>';
+  const {data,error}=await sb.rpc('area_admin_info');if(error){w.querySelector('.hint').textContent='Errore: '+error.message;return}
+  const L=data.links||{},when=data.updated_at?new Date(data.updated_at).toLocaleString('it-IT'):'';
+  const LAB={cms:'SKIN CMS',core:'SKIN Frontend Core',comp:'SKIN Composer',arch:'SKIN Archivio Thumb'};
+  w.innerHTML=`<h3>Area riservata (pagina /area)</h3>
+  <div class="fld"><label class="l">Password d'accesso</label><div class="hint" style="margin:0 0 8px">${data.has_password?'Impostata · ultimo aggiornamento '+esc(when):'Non ancora impostata: finché non la imposti nessuno può entrare.'} La stessa per tutto il team. Cambiandola, chi entrerà da ora in poi dovrà usare quella nuova.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="in" id="aPw1" type="password" autocomplete="new-password" placeholder="Nuova password (minimo 8 caratteri)" style="flex:1;min-width:200px"><input class="in" id="aPw2" type="password" autocomplete="new-password" placeholder="Ripeti la password" style="flex:1;min-width:200px"><button class="b pri" id="aPwGo">${data.has_password?'Cambia password':'Imposta password'}</button></div></div>
+  <div class="fld"><label class="l">Indirizzi delle sezioni</label><div class="hint" style="margin:0 0 8px">Dove porta il pulsante «Entra» di ogni sezione. Si salvano con il pulsante qui sotto, non con «Pubblica».</div>
+  ${Object.keys(LAB).map(k=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="width:170px;font-size:13px">${LAB[k]}</span><input class="in" data-ak="${k}" value="${esc(L[k]||'')}" placeholder="https://…"></div>`).join('')}
+  <button class="b" id="aLinksGo" style="align-self:flex-start">Salva indirizzi</button></div>`;
+  w.querySelector('#aPwGo').onclick=async()=>{const a=w.querySelector('#aPw1').value,b=w.querySelector('#aPw2').value;
+    if(a.length<8){toast('La password deve avere almeno 8 caratteri');return}if(a!==b){toast('Le due password non coincidono');return}
+    const {error}=await sb.rpc('area_set_password',{p:a});if(error){toast('Errore: '+error.message);return}
+    toast('Password dell\'area riservata salvata ✓');w.remove();areaBox(f)};
+  w.querySelector('#aLinksGo').onclick=async()=>{const l={};let bad=false;w.querySelectorAll('[data-ak]').forEach(i=>{const v=i.value.trim();if(v&&!/^https:\/\//.test(v))bad=true;l[i.dataset.ak]=v});
+    if(bad){toast('Gli indirizzi devono iniziare con https://');return}
+    const {error}=await sb.rpc('area_set_links',{l});toast(error?'Errore: '+error.message:'Indirizzi salvati ✓')};
+}
 /* ---------- editor ---------- */
 function open(k){CUR=k;const r=row(k);$('#title').textContent=r.label;renderNavDots();
   const en=$('#enTog');$('#enWrap').style.display=(k==='settings'||k==='footer')?'none':'';en.classList.toggle('on',r.enabled!==false);en.onclick=()=>{r.enabled=!(r.enabled!==false);en.classList.toggle('on',r.enabled);setDirty(k)};
@@ -237,6 +258,7 @@ function open(k){CUR=k;const r=row(k);$('#title').textContent=r.label;renderNavD
     $('#tExport').onclick=()=>{const blob=new Blob([JSON.stringify(ROWS.map(({key,label,position,enabled,data})=>({key,label,position,enabled,data})),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-sito-skin-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
     $('#tImport').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const arr=JSON.parse(await fl.text());arr.forEach(x=>{const r=row(x.key);if(r){r.data=x.data;if(x.position!=null)r.position=x.position;if(x.enabled!=null)r.enabled=x.enabled;DIRTY.add(r.key)}});status();renderNav();open(CUR);toast('Backup caricato: controlla e premi Salva')}catch(err){toast('File non valido')}};
     $('#tSeed').onclick=()=>{if(!confirm('Ricarico i contenuti iniziali in tutte le sezioni (non ancora salvati). Continuare?'))return;(window.SITO_SEED||[]).forEach(x=>{const r=row(x.key);if(r){r.data=structuredClone(x.data);DIRTY.add(r.key)}});status();open(CUR);toast('Contenuti iniziali caricati: premi Salva per pubblicarli')};}
+  if(k==='settings')areaBox(f);
   pvSoon();
 }
 function field(fd,obj,onch){

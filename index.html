@@ -479,7 +479,7 @@ function renderFooter(d){
    <div class="fstage">${crew}<div class="fside l">${(d.columns||[]).map(c=>`<div><h6>${esc(c.title)}</h6>${(c.links||[]).map(l=>`<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</div>`).join('')}</div><div class="fside r">
    <div><h6>${esc(d.contact_title)}</h6><a href="tel:${esc((d.phone||'').replace(/\s/g,''))}">${esc(d.phone)}</a><a href="mailto:${esc(d.email)}" class="fmail">${esc(d.email)}</a></div>
    <div><h6>Social</h6>${(d.socials||[]).map(s=>`<a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}</div></div></div>
-   <div class="flegal"><span>${esc(d.legal)}</span><span><a href="/privacy">Privacy Policy</a> · <a href="/cookie-policy">Cookie Policy</a></span><span>${esc(d.copyright)}</span></div></div>`;
+   <div class="flegal"><span>${esc(d.legal)}</span><span><a href="/privacy">Privacy Policy</a> · <a href="/cookie-policy">Cookie Policy</a> · <a href="/area">Area riservata</a></span><span>${esc(d.copyright)}</span></div></div>`;
 }
 function applySettings(s){
   const root=document.documentElement.style;Object.entries(s.colors||{}).forEach(([k,v])=>root.setProperty('--'+k,v));
