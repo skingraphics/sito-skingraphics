@@ -134,9 +134,16 @@ body{background:var(--ink);color:var(--fog);font-family:"Mona Sans",system-ui,sa
 .go:hover::before{transform:scale(1.12);background:var(--red);border-color:var(--red)}
 .go span{position:relative;display:flex;gap:8px;align-items:center}
 .go svg{width:14px;height:14px;transition:transform .4s var(--ease)}.go:hover svg{transform:translateX(3px)}
-#leave{position:fixed;inset:0;z-index:60;background:var(--red);display:none;place-items:center;text-align:center;color:#fff;padding:6vw}
-#leave b{display:block;font-variation-settings:"wdth" 80;font-weight:800;font-size:clamp(40px,7vw,110px);line-height:.85;letter-spacing:-.04em;text-transform:uppercase}
-#leave span{display:block;margin-top:16px;font-size:15px;opacity:.85}
+#leave{position:fixed;inset:0;z-index:60;background:#0d0d0d;display:none;place-items:center;text-align:center;color:var(--fog);padding:6vw}
+#leave:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(227,30,36,.10),transparent 55%);pointer-events:none}
+#leave .lv{position:relative;display:flex;flex-direction:column;align-items:center}
+#leave .lv>*{opacity:0}
+#leave img{height:18px;width:auto;margin-bottom:26px}
+#leave b{display:flex;align-items:baseline;gap:12px;font-variation-settings:"wdth" 100;font-weight:300;font-size:clamp(34px,4vw,56px);line-height:1;letter-spacing:-.035em}
+#leave b small{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#leave .bar{width:min(240px,60vw);height:1px;background:rgba(255,255,255,.12);margin:30px 0 14px;overflow:hidden}
+#leave .bar i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+#leave span{font-size:12px;font-weight:400;letter-spacing:.04em;color:#8f8b85}
 .note{position:fixed;left:50%;top:14px;bottom:auto;transform:translateX(-50%);z-index:70;background:rgba(20,20,20,.7);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:999px;padding:8px 16px;font-size:12px;color:var(--mute);white-space:nowrap}
 
 @media (max-width:860px){
@@ -177,7 +184,7 @@ body{background:var(--ink);color:var(--fog);font-family:"Mona Sans",system-ui,sa
  <div class="right" id="right"><div class="topo"></div><div class="halo"></div><div class="grain"></div><div class="veil"></div><article class="info" id="info" aria-live="polite"></article></div>
  <a class="go" id="go" role="button" tabindex="0" aria-label="Entra nella sezione selezionata"><span>Entra <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </section>
-<div id="leave"><div><b id="ln"></b><span id="lu"></span></div></div>
+<div id="leave" aria-live="polite"><div class="lv"><img src="/img/area/logo-solo.svg" alt="skin"><b id="ln"></b><div class="bar"><i id="lbar"></i></div><span id="lu"></span></div></div>
 
 <script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -286,10 +293,13 @@ let drag=null;$('.left').addEventListener('pointerdown',e=>{if(e.target.closest(
 addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y;if(Math.abs(dy)>6)drag.moved=true;if(drag.moved)target=drag.t-dy/(R*STEP)});
 addEventListener('pointerup',e=>{if(!drag)return;const was=drag;drag=null;target=Math.round(target);
  if(!was.moved){const it=e.target.closest('.it');if(it){const idx=it._i;if(idx===Math.round(pos))go();else target=idx}}});
-function go(){const s=S[mod(Math.round(target))],u=LINKS&&LINKS[s.id];if(!u)return;$('#ln').textContent=s.k+' '+s.t;$('#lu').textContent='Apertura di '+s.url+'…';
- const l=$('#leave');l.style.display='grid';const b=goEl.getBoundingClientRect(),px=b.left+b.width/2,py=b.top+b.height/2;l.animate([{clipPath:`circle(0px at ${px}px ${py}px)`},{clipPath:`circle(150vmax at ${px}px ${py}px)`}],{duration:RM?1:850,easing:EZ});
- setTimeout(()=>location.assign(u),RM?100:950)}
-addEventListener('pageshow',e=>{if(e.persisted)$('#leave').style.display='none'});
+function go(){const s=S[mod(Math.round(target))],u=LINKS&&LINKS[s.id];if(!u)return;
+ $('#ln').innerHTML=`<small>${s.k}</small>${s.t}`;$('#lu').textContent='Apertura di '+s.url;
+ const l=$('#leave');l.style.display='grid';const b=goEl.getBoundingClientRect(),px=b.left+b.width/2,py=b.top+b.height/2;
+ l.animate([{clipPath:`circle(0px at ${px}px ${py}px)`},{clipPath:`circle(150vmax at ${px}px ${py}px)`}],{duration:RM?1:800,easing:EZ});
+ [...l.querySelectorAll('.lv>*')].forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:RM?1:700,delay:RM?0:300+j*70,easing:OUT,fill:'forwards'}));
+ $('#lbar').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:RM?1:900,delay:RM?0:500,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'}).onfinish=()=>location.assign(u)}
+addEventListener('pageshow',e=>{if(e.persisted){$('#leave').style.display='none';$('#leave').getAnimations({subtree:true}).forEach(a=>a.cancel())}});
 $('#go').onclick=go;
 {const l=store.get();if(l){useLinks(l);openHub(true)}}
 </script></body></html>
