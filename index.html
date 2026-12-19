@@ -721,7 +721,7 @@ if(FX.scroll_snap!==false&&lenis){let tm=null,snapping=false;
 if($('#stmt')){
  document.querySelectorAll('#stmt .l').forEach(l=>{const inner=document.createElement('span');inner.style.display='inline-block';while(l.firstChild)inner.appendChild(l.firstChild);l.appendChild(inner);const b=document.createElement('i');b.className='blk';l.appendChild(b)});
  gsap.set('#stmt .l>span',{opacity:0});
- gsap.timeline({scrollTrigger:{trigger:'#stmt',start:'top 70%'}}).from('#stmt .blk',{scaleX:0,transformOrigin:'left',duration:.55,stagger:.1,ease:'expo.out'}).set('#stmt .l>span',{opacity:1},'-=.1').to('#stmt .blk',{scaleX:0,transformOrigin:'right',duration:.75,stagger:.1,ease:LE});
+ gsap.timeline({scrollTrigger:{trigger:'#stmt',start:'top 88%'}}).from('#stmt .blk',{scaleX:0,transformOrigin:'left',duration:.35,stagger:.05,ease:'expo.out'}).set('#stmt .l>span',{opacity:1},'-=.1').to('#stmt .blk',{scaleX:0,transformOrigin:'right',duration:.45,stagger:.05,ease:LE});
 }
 
 /* STORIA */
@@ -730,24 +730,24 @@ if($('#strack')){
  const sTween=gsap.to(strack,{x:()=>-(strack.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#story',start:'top top',end:()=>'+='+(strack.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true,
   onUpdate:s=>{const light=FX.story_color_switch!==false&&s.progress>.45;st.dataset.light=light?'1':'';st.style.backgroundColor=light?'#d9d4cc':'';st.style.color=light?'var(--ink)':'';st.classList.toggle('topoL',light);st.classList.toggle('topoD',!light)}}});
  document.querySelectorAll('.frag').forEach(f=>{const s=+f.dataset.sp||1;gsap.fromTo(f,{y:(s-1)*260},{y:-(s-1)*260,ease:'none',scrollTrigger:{trigger:f,containerAnimation:sTween,start:'left right',end:'right left',scrub:true}});
-  gsap.from(f.querySelector('img'),{clipPath:'inset(100% 0 0 0)',duration:.75,ease:LE,scrollTrigger:{trigger:f,containerAnimation:sTween,start:'left 85%'}})});
- document.querySelectorAll('.quote svg path').forEach(p=>{const l=p.getTotalLength?p.getTotalLength():300;gsap.set(p,{strokeDasharray:l,strokeDashoffset:l});gsap.to(p,{strokeDashoffset:0,duration:1.2,scrollTrigger:{trigger:p.closest('.quote'),containerAnimation:sTween,start:'left 70%'}})});
+  gsap.from(f.querySelector('img'),{clipPath:'inset(100% 0 0 0)',duration:.5,ease:LE,scrollTrigger:f.offsetLeft<innerWidth?{trigger:'#story',start:'top 85%'}:{trigger:f,containerAnimation:sTween,start:'left 100%'}})});
+ document.querySelectorAll('.quote svg path').forEach(p=>{const l=p.getTotalLength?p.getTotalLength():300;gsap.set(p,{strokeDasharray:l,strokeDashoffset:l});gsap.to(p,{strokeDashoffset:0,duration:1.2,scrollTrigger:{trigger:p.closest('.quote'),containerAnimation:sTween,start:'left 95%'}})});
 }
 /* IN/FUORI GIOCO */
 document.querySelectorAll('.bleed').forEach(b=>gsap.fromTo(b,{yPercent:+b.dataset.sp},{yPercent:-b.dataset.sp,ease:'none',scrollTrigger:{trigger:'.onoff',start:'top bottom',end:'bottom top',scrub:true}}));
-if($('.onoff')){gsap.from('.onoff .col .ser,.onoff .col .san,.onoff .col p,.onoff .col .tile',{y:80,opacity:0,stagger:.06,duration:.8,ease:LE,scrollTrigger:{trigger:'.onoff',start:'top 60%'}});
- if($('#brushw'))gsap.fromTo('#brushw',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.1,ease:'power2.inOut',delay:.5,scrollTrigger:{trigger:'.onoff',start:'top 55%'}});
- document.querySelectorAll('.bleed').forEach(b=>gsap.from(b,{xPercent:b.classList.contains('l')?-30:30,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.onoff',start:'top 70%'}}))}
+if($('.onoff')){gsap.from('.onoff .col .ser,.onoff .col .san,.onoff .col p,.onoff .col .tile',{y:80,opacity:0,stagger:.04,duration:.55,ease:LE,scrollTrigger:{trigger:'.onoff',start:'top 85%'}});
+ if($('#brushw'))gsap.fromTo('#brushw',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.1,ease:'power2.inOut',delay:.2,scrollTrigger:{trigger:'.onoff',start:'top 85%'}});
+ document.querySelectorAll('.bleed').forEach(b=>gsap.from(b,{xPercent:b.classList.contains('l')?-30:30,opacity:0,duration:.8,ease:'expo.out',scrollTrigger:{trigger:'.onoff',start:'top 90%'}}))}
 /* FULL BLEED */
 if($('#fbImg')){gsap.fromTo('#fbImg',{yPercent:-8,scale:1.15},{yPercent:8,scale:1,ease:'none',scrollTrigger:{trigger:'.fullbleed',start:'top bottom',end:'bottom top',scrub:true}});
- gsap.from('.fullbleed .san',{yPercent:100,opacity:0,stagger:.12,duration:.75,ease:LE,scrollTrigger:{trigger:'.fullbleed',start:'top 40%'}})}
+ gsap.from('.fullbleed .san',{yPercent:100,opacity:0,stagger:.08,duration:.55,ease:LE,scrollTrigger:{trigger:'.fullbleed',start:'top 65%'}})}
 /* HALL OF FAME */
 if($('.hgrid')){gsap.utils.toArray('.hgrid .col').forEach((c,i)=>gsap.fromTo(c,{y:120+i*40},{y:-40-i*30,ease:'none',scrollTrigger:{trigger:'.hgrid',start:'top bottom',end:'bottom top',scrub:true}}));
- gsap.from('.hc',{opacity:0,clipPath:'polygon(0 0,100% 0,100% 0,100% 0,0 0)',stagger:.08,duration:.9,ease:LE,scrollTrigger:{trigger:'.hgrid',start:'top 80%'}})}
+ gsap.from('.hc',{opacity:0,clipPath:'polygon(0 0,100% 0,100% 0,100% 0,0 0)',stagger:.04,duration:.55,ease:LE,scrollTrigger:{trigger:'.hgrid',start:'top 95%'}})}
 /* PRODOTTO */
 if($('#stage')&&$('.tour'))(function(){const sec=$('.tour'),shots=[...document.querySelectorAll('.bw .scr>img')],lis=[...document.querySelectorAll('.steps li')],phones=[...document.querySelectorAll('.phones img')],n=lis.length,cur=$('#tcur');
- gsap.from('.tour .txt>*',{y:50,opacity:0,stagger:.08,duration:.7,ease:LE,scrollTrigger:{trigger:sec,start:'top 65%'}});
- gsap.from('#bw',{y:120,opacity:0,rotateY:-22,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:sec,start:'top 70%'}});
+ gsap.from('.tour .txt>*',{y:50,opacity:0,stagger:.05,duration:.5,ease:LE,scrollTrigger:{trigger:sec,start:'top 88%'}});
+ gsap.from('#bw',{y:120,opacity:0,rotateY:-22,duration:.8,ease:'power3.out',scrollTrigger:{trigger:sec,start:'top 90%'}});
  if(mobile||n<2)return;
  const st=$('#stage');st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;st.style.setProperty('--gx',x*100+'%');st.style.setProperty('--gy',y*100+'%');gsap.to('#bw',{rotateY:-8+(x-.5)*10,rotateX:4-(y-.5)*8,duration:.8,ease:'power2.out',overwrite:'auto'})});
  const setStep=i=>{lis.forEach((l,j)=>l.classList.toggle('on',j===i));if(cur)cur.textContent='0'+(i+1)};
@@ -764,33 +764,33 @@ if($('#stage')&&$('.tour'))(function(){const sec=$('.tour'),shots=[...document.q
  lis.forEach((l,i)=>l.onclick=()=>{const s=tl.scrollTrigger,y=s.labelToScroll('s'+i);lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})});
 })();
 if($('#collage')){[['.c1',-6],['.c2',8],['.c3',-10],['.c4',16],['.c5',22],['.c6',-14]].forEach(([s,v])=>{if($('.collage '+s))gsap.fromTo('.collage '+s,{yPercent:v},{yPercent:-v,ease:'none',scrollTrigger:{trigger:'#collage',start:'top bottom',end:'bottom top',scrub:true}})});
- if($('#wheel')&&FX.wheel_spin!==false)gsap.to('#wheel',{rotate:1440+60,duration:4,ease:'power4.out',scrollTrigger:{trigger:'#collage',start:'top 50%'}});
- gsap.from('.product .txt>*',{y:60,opacity:0,stagger:.1,duration:.75,ease:LE,scrollTrigger:{trigger:'.product',start:'top 60%'}})}
+ if($('#wheel')&&FX.wheel_spin!==false)gsap.to('#wheel',{rotate:1440+60,duration:4,ease:'power4.out',scrollTrigger:{trigger:'#collage',start:'top 85%'}});
+ gsap.from('.product .txt>*',{y:60,opacity:0,stagger:.05,duration:.5,ease:LE,scrollTrigger:{trigger:'.product',start:'top 88%'}})}
 /* PARTNER */
-if($('#brush')){gsap.fromTo('#brush',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.4,ease:'power2.inOut',scrollTrigger:{trigger:'.partners',start:'top 60%'}});
+if($('#brush')){gsap.fromTo('#brush',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.8,ease:'power2.inOut',scrollTrigger:{trigger:'.partners',start:'top 88%'}});
  gsap.fromTo('#brush',{xPercent:5},{xPercent:-5,ease:'none',scrollTrigger:{trigger:'.partners',start:'top bottom',end:'bottom top',scrub:true}});
- gsap.from('.logos span',{opacity:0,y:20,stagger:.06,duration:.6,scrollTrigger:{trigger:'.logos',start:'top 85%'}})}
+ gsap.from('.logos span',{opacity:0,y:20,stagger:.03,duration:.4,scrollTrigger:{trigger:'.logos',start:'top 95%'}})}
 /* SOCIAL */
 const cards=[...document.querySelectorAll('.dc')];const mid=(cards.length-1)/2;
 if(cards.length){cards.forEach((c,i)=>{c.style.zIndex=10-Math.abs(i-mid);gsap.set(c,{xPercent:-50,rotate:0,y:60,opacity:0})});
  const fan=()=>cards.forEach((c,i)=>{const d=i-mid;gsap.to(c,{rotate:FX.social_fan===false?0:d*11,x:d*(FX.social_fan===false?(mobile?60:180):(mobile?18:42)),y:Math.abs(d)*18,scale:d===0?1.08:1,opacity:1,duration:1,delay:Math.abs(d)*.06,ease:'expo.out'})});
- ScrollTrigger.create({trigger:'#deck',start:'top 75%',once:true,onEnter:fan});
+ ScrollTrigger.create({trigger:'#deck',start:'top 92%',once:true,onEnter:fan});
  let fanned=false;const base=i=>{const d=i-mid,flat=FX.social_fan===false;return{rotate:flat?0:d*11,x:d*(flat?(mobile?60:180):(mobile?18:42)),y:Math.abs(d)*18,scale:d===0?1.08:1}};
  const focus=k=>{if(!fanned)return;cards.forEach((c,i)=>{const d=i-k,b=base(i);c.style.zIndex=i===k?60:40-Math.abs(d);c.classList.toggle('on',i===k);
   gsap.to(c,i===k?{rotate:0,x:b.x,y:-18,scale:1.12,duration:.55,ease:'expo.out',overwrite:'auto'}:{rotate:b.rotate*.8+(d<0?-4:4),x:b.x+(d<0?-1:1)*(mobile?40:90+Math.abs(d)*14),y:b.y+24,scale:.94,duration:.55,ease:'expo.out',overwrite:'auto'})})};
  const reset=()=>{if(!fanned)return;cards.forEach((c,i)=>{c.style.zIndex=10-Math.abs(i-mid);c.classList.remove('on');gsap.to(c,{...base(i),duration:.6,ease:'expo.out',overwrite:'auto'})})};
  cards.forEach((c,i)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')focus(i)});c.addEventListener('click',()=>focus(i))});
  $('#deck').addEventListener('pointerleave',reset);
- ScrollTrigger.create({trigger:'#deck',start:'top 75%',once:true,onEnter:()=>gsap.delayedCall(1.4,()=>fanned=true)})}
+ ScrollTrigger.create({trigger:'#deck',start:'top 92%',once:true,onEnter:()=>gsap.delayedCall(1.4,()=>fanned=true)})}
 /* FOOTER */
 if($('#fsign')){const fp=[...document.querySelectorAll('#fsign .sp, #fsign .mk')];const R2=$('#fsgR');fp.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;p.style.strokeDasharray=L+' '+(L+60);p.style.strokeDashoffset=L+14});
- const ft=gsap.timeline({scrollTrigger:{trigger:'footer',start:'top 70%'}});let at=0;fp.forEach(p=>{const L=parseFloat(p.style.strokeDasharray)||300;ft.to(p,{strokeDashoffset:0,duration:Math.max(.25,L/900),ease:'power1.inOut'},at);at+=Math.max(.25,L/900)*.9});
+ const ft=gsap.timeline({scrollTrigger:{trigger:'footer',start:'top 88%'}});let at=0;fp.forEach(p=>{const L=parseFloat(p.style.strokeDasharray)||300;ft.to(p,{strokeDashoffset:0,duration:Math.max(.25,L/900),ease:'power1.inOut'},at);at+=Math.max(.25,L/900)*.9});
  if(R2){const v=$('#fsign').viewBox.baseVal;ft.to(R2,{attr:{width:v.width+400},duration:1.1,ease:'power1.inOut'},0)}}
 if($('#fcrew')&&matchMedia('(max-width:900px)').matches){const cr=$('#fcrew'),fs=[...cr.querySelectorAll('.fm')];const pick=()=>{const c=cr.scrollLeft+cr.clientWidth/2;let best=0,bd=1e9;fs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(d<bd){bd=d;best=i}});fs.forEach((f,i)=>f.classList.toggle('on',i===best))};
  const lead=cr.querySelector('.fm.lead')||fs[0];let touched=false;const center=()=>{if(touched)return;cr.scrollLeft=lead.offsetLeft+lead.offsetWidth/2-cr.clientWidth/2;pick()};requestAnimationFrame(center);fs.forEach(f=>{const im=f.querySelector('img');im.loading='eager';im.addEventListener('load',center)});cr.addEventListener('touchstart',()=>touched=true,{passive:true});cr.addEventListener('scroll',()=>requestAnimationFrame(pick),{passive:true});fs.forEach(f=>f.addEventListener('click',()=>cr.scrollTo({left:f.offsetLeft+f.offsetWidth/2-cr.clientWidth/2,behavior:'smooth'})))}
-if($('#fcrew'))gsap.from('#fcrew .fm',{y:120,opacity:0,duration:1,stagger:{each:.08,from:'center'},ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#fcrew',start:'top 85%'}});
-gsap.from('.fpanel .big',{yPercent:60,opacity:0,duration:.9,ease:LE,scrollTrigger:{trigger:'footer',start:'top 75%'}});
-gsap.from('.fcols>*',{y:50,opacity:0,stagger:.08,duration:.75,ease:LE,scrollTrigger:{trigger:'.fcols',start:'top 90%'}});
+if($('#fcrew'))gsap.from('#fcrew .fm',{y:120,opacity:0,duration:.7,stagger:{each:.05,from:'center'},ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:'#fcrew',start:'top 95%'}});
+gsap.from('.fpanel .big',{yPercent:60,opacity:0,duration:.6,ease:LE,scrollTrigger:{trigger:'footer',start:'top 92%'}});
+gsap.from('.fcols>*',{y:50,opacity:0,stagger:.05,duration:.5,ease:LE,scrollTrigger:{trigger:'.fcols',start:'top 90%'}});
 /* MENU */
 let open=false,prevLight;const mt=gsap.timeline({paused:true}).to('#menu',{clipPath:'inset(0 0 0% 0)',duration:.75,ease:LE}).from('#menu a.big span',{yPercent:110,stagger:.05,duration:.6,ease:'expo.out'},'-=.3');
 $('#sq').onclick=()=>{open=!open;menuOpen=open;if(open){theme(false);mt.play()}else{mt.reverse();lastLight=null;syncTheme()}};
